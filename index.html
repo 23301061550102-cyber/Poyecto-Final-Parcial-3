@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TiendaOnline - Tu mercado digital</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header / Navbar estilo Amazon -->
+    <header class="header">
+        <div class="header-container">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="index.html">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span>TiendaOnline</span>
+                </a>
+            </div>
+
+            <!-- Barra de búsqueda -->
+            <div class="search-bar">
+                <select class="search-categories">
+                    <option>Todas las categorías</option>
+                    <option>Electrónica</option>
+                    <option>Libros</option>
+                    <option>Hogar</option>
+                    <option>Deportes</option>
+                </select>
+                <input type="text" class="search-input" placeholder="Buscar productos...">
+                <button class="search-btn">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+
+            <!-- Navegación de usuario -->
+            <nav class="user-nav">
+                <div class="nav-item">
+                    <i class="fas fa-user"></i>
+                    <div class="nav-text">
+                        <span class="nav-line-1">Hola, Identifícate</span>
+                        <span class="nav-line-2">Cuenta y Listas</span>
+                    </div>
+                </div>
+                <div class="nav-item">
+                    <i class="fas fa-arrow-right-arrow-left"></i>
+                    <div class="nav-text">
+                        <span class="nav-line-1">Devoluciones</span>
+                        <span class="nav-line-2">y Pedidos</span>
+                    </div>
+                </div>
+                <div class="nav-item cart-item" id="cartIcon">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                    <div class="nav-text">
+                        <span class="nav-line-2">Carrito</span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Navegación secundaria -->
+        <div class="sub-header">
+            <a href="#" class="sub-nav-item">
+                <i class="fas fa-bars"></i>
+                Todo
+            </a>
+            <a href="#" class="sub-nav-item">Ofertas del día</a>
+            <a href="#" class="sub-nav-item">Los más vendidos</a>
+            <a href="#" class="sub-nav-item">Prime</a>
+            <a href="#" class="sub-nav-item">Nuevos lanzamientos</a>
+            <a href="#" class="sub-nav-item">Servicio al Cliente</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Carrusel de banners -->
+        <section class="hero-carousel">
+            <div class="carousel-container">
+                <div class="carousel-slide active">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1200&h=400&fit=crop" alt="Ofertas">
+                </div>
+                <div class="carousel-slide">
+                    <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=1200&h=400&fit=crop" alt="Envío Gratis">                </div>
+                <button class="carousel-btn prev">‹</button>
+                <button class="carousel-btn next">›</button>
+            </div>
+        </section>
+
+        <!-- Productos destacados -->
+        <section class="featured-products">
+            <h2>Productos destacados</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Los productos se cargarán con JavaScript -->
+            </div>
+        </section>
+
+        <!-- Categorías -->
+        <section class="categories">
+            <h2>Explora por categoría</h2>
+            <div class="categories-grid">
+                <div class="category-card">
+                    <i class="fas fa-laptop"></i>
+                    <h3>Electrónica</h3>
+                    <p>Laptops, smartphones, tablets</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-book"></i>
+                    <h3>Libros</h3>
+                    <p>Novelas, académicos, bestsellers</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-tshirt"></i>
+                    <h3>Ropa</h3>
+                    <p>Moda para hombres y mujeres</p>
+                </div>
+                <div class="category-card">
+                    <i class="fas fa-home"></i>
+                    <h3>Hogar</h3>
+                    <p>Muebles, decoración, cocina</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ofertas del día -->
+        <section class="deals">
+            <div class="deals-header">
+                <h2>Ofertas del día</h2>
+                <a href="#" class="see-all">Ver todas ›</a>
+            </div>
+            <div class="deals-grid" id="dealsGrid">
+                <!-- Las ofertas se cargarán con JavaScript -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal del Carrito -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Tu Carrito de Compras</h2>
+                <button class="close-cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <!-- Los items del carrito se cargarán aquí -->
+                <p class="empty-cart">Tu carrito está vacío</p>
+            </div>
+            <div class="cart-summary">
+                <div class="total">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">Proceder al pago</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Login/Registro -->
+    <div class="auth-modal" id="authModal">
+        <div class="auth-content">
+            <div class="auth-header">
+                <h2 id="authTitle">Iniciar Sesión</h2>
+                <button class="close-auth">&times;</button>
+            </div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">Iniciar Sesión</button>
+                <button class="auth-tab" data-tab="register">Crear Cuenta</button>
+            </div>
+            <form id="loginForm" class="auth-form active">
+                <div class="form-group">
+                    <label for="loginEmail">Correo electrónico</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Contraseña</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="auth-btn">Iniciar Sesión</button>
+            </form>
+            
+            <form id="registerForm" class="auth-form">
+                <div class="form-group">
+                    <label for="registerName">Nombre completo</label>
+                    <input type="text" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Correo electrónico</label>
+                    <input type="email" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Contraseña</label>
+                    <input type="password" id="registerPassword" minlength="6" required>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirmar contraseña</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <button type="submit" class="auth-btn">Crear Cuenta</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Cuenta -->
+    <div class="account-modal" id="accountModal">
+        <div class="account-content">
+            <div class="account-header">
+                <h2>Mi Cuenta</h2>
+                <button class="close-account">&times;</button>
+            </div>
+            <div class="account-info" id="accountInfo">
+                <!-- Información se cargará dinámicamente -->
+            </div>
+            <div class="account-actions">
+                <button class="account-btn" id="logoutBtn">Cerrar Sesión</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Devoluciones y Pedidos -->
+    <div class="orders-modal" id="ordersModal">
+        <div class="orders-content">
+            <div class="orders-header">
+                <h2>Mis Pedidos y Devoluciones</h2>
+                <button class="close-orders">&times;</button>
+            </div>
+            <div class="orders-tabs">
+                <button class="orders-tab active" data-tab="orders">Mis Pedidos</button>
+                <button class="orders-tab" data-tab="returns">Devoluciones</button>
+            </div>
+            <div class="orders-list" id="ordersList">
+                <!-- Pedidos se cargarán dinámicamente -->
+            </div>
+            <div class="returns-list" id="returnsList" style="display: none;">
+                <!-- Devoluciones se cargarán dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-section">
+                <h3>Conócenos</h3>
+                <a href="#">Trabaja con nosotros</a>
+                <a href="#">Acerca de TiendaOnline</a>
+                <a href="#">Sostenibilidad</a>
+            </div>
+            <div class="footer-section">
+                <h3>Gana dinero con nosotros</h3>
+                <a href="#">Vende en TiendaOnline</a>
+                <a href="#">Publica tus productos</a>
+            </div>
+            <div class="footer-section">
+                <h3>Podemos ayudarte</h3>
+                <a href="#">Tu cuenta</a>
+                <a href="#">Tarifas de envío</a>
+                <a href="#">Devoluciones</a>
+            </div>
+            <div class="footer-section">
+                <h3>Métodos de pago</h3>
+                <div class="payment-methods">
+                    <i class="fab fa-cc-visa"></i>
+                    <i class="fab fa-cc-mastercard"></i>
+                    <i class="fab fa-cc-paypal"></i>
+                    <i class="fab fa-cc-amex"></i>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 TiendaOnline. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
